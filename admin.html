@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | Bongo Vibes Blog</title><link rel="stylesheet" href="assets/style.css"></head>
+<body class="admin-body"><header class="simple-header wrap"><a class="brand" href="index.html"><span class="brand-icon">♫</span><span>Bongo<br><b>Vibes Blog</b><small>Admin workspace</small></span></a><a href="index.html" class="side-link">View website ↗</a></header>
+<main class="wrap admin-wrap">
+  <section id="loginPanel" class="admin-panel login-panel"><span class="eyebrow">SECURE EDITOR ACCESS</span><h1>Admin login</h1><p>Ingia kwa akaunti ya admin uliyoianzisha kwenye Firebase Authentication.</p>
+    <form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="btn">Login →</button><p id="loginMessage" class="form-message"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="admin-title"><div><span class="eyebrow">BONGO VIBES CMS</span><h1>Newsroom Dashboard</h1><p>Andika, hariri na chapisha habari zako.</p></div><button id="logoutBtn" class="btn btn-outline">Logout</button></div>
+    <div class="admin-columns">
+      <form id="postForm" class="admin-panel">
+        <h2 id="formHeading">➕ Ongeza habari mpya</h2><input type="hidden" id="postId">
+        <label>Kichwa cha habari *<input id="title" required maxlength="120" placeholder="Mfano: Habari kubwa ya leo"></label>
+        <label>Muhtasari *<textarea id="excerpt" required maxlength="240" rows="3" placeholder="Eleza habari kwa sentensi chache..."></textarea></label>
+        <div class="form-two"><label>Kundi<select id="category"><option>Music</option><option>Entertainment</option><option>Sports</option><option>Lifestyle</option><option>Technology</option><option>Business</option><option>Education</option><option>Health</option><option>Travel</option><option>World</option><option>News</option></select></label>
+        <label>Mwandishi<input id="author" value="Bongo Vibes Desk" required></label></div>
+        <label>Picha ya habari<input id="imageFile" type="file" accept="image/*"><small class="muted">Pakia picha yako. Tumia picha unayomiliki au yenye ruhusa ya matumizi.</small></label>
+        <label>Au weka image URL<input id="imageUrl" type="url" placeholder="https://..."></label>
+        <label>Maudhui ya habari *<textarea id="content" required rows="12" placeholder="Andika habari yako hapa. Unaweza kutumia mistari mipya."></textarea></label>
+        <label class="check-label"><input id="featured" type="checkbox"> Weka kwenye slideshow ya juu / featured</label>
+        <label class="check-label"><input id="published" type="checkbox" checked> Chapisha sasa (ondoa tiki kuhifadhi draft)</label>
+        <div class="form-actions"><button class="btn" type="submit" id="saveBtn">Publish article →</button><button class="btn btn-outline" type="button" id="resetBtn">Clear</button></div><p id="postMessage" class="form-message"></p>
+      </form>
+      <section class="admin-panel"><div class="list-heading"><h2>📰 Makala zako</h2><button id="refreshBtn" class="text-button">Refresh ↻</button></div><div id="adminPosts"><p class="muted">Inapakia...</p></div></section>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/admin.js"></script></body></html>
