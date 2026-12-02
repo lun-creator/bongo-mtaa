@@ -20,7 +20,7 @@ export const firebaseConfig = {
   appId: "1:416480285453:web:46ea406cb35256aa4b1644"
 };
 
-// This is a public UID, not a password. Also enforce it in Firestore and Storage rules.
+// This is a public UID, not a password. Also enforce it in Firestore and Storage rules.rjvTKRDCOZdEW5ks2p4aDrtJVzn1
 export const ADMIN_UID = "rjvTKRDCOZdEW5ks2p4aDrtJVzn1";
 
 const app = initializeApp(firebaseConfig);
