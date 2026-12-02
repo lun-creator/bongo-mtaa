@@ -1,1 +1,278 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advertising Manager | Bongo Vibes</title>
+
+<style>
+body {
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+h1 { color: #ffbd39; }
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+  box-sizing: border-box;
+}
+
+button {
+  background: #ffbd39;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ad {
+  background: #202a3b;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.ad img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+}
+
+.delete {
+  background: #e53935;
+  color: white;
+}
+
+#message {
+  color: #ffbd39;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Advertising Manager</h1>
+<p>Bongo Vibes Blog Administration</p>
+
+<div id="message">Checking administrator access...</div>
+
+<form id="adForm">
+
+<input id="business" placeholder="Business name" required>
+
+<textarea id="description"
+placeholder="Business description" required></textarea>
+
+<input id="link" type="url"
+placeholder="Website or social media URL">
+
+<input id="whatsapp"
+placeholder="WhatsApp number">
+
+<select id="placement">
+<option value="top">Top Banner</option>
+<option value="sidebar">Sidebar</option>
+<option value="article">In-Article</option>
+<option value="homepage">Homepage</option>
+</select>
+
+<input id="banner" type="file"
+accept="image/*" required>
+
+<input id="price" type="number"
+placeholder="Advertising price (TZS)" required>
+
+<input id="start" type="date" required>
+
+<input id="expiry" type="date" required>
+
+<button type="submit">Publish Advertisement</button>
+
+</form>
+
+<hr>
+
+<h2>Active Advertisements</h2>
+
+<div id="adsList"></div>
+
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+
+<script>
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+const ADMIN_UID = "rjvTKRDCOZdEW5ks2p4aDrtJVzn1";
+
+let authorized = false;
+
+auth.onAuthStateChanged(async user => {
+
+  authorized = !!user && user.uid === ADMIN_UID;
+
+  document.getElementById("message").textContent =
+    authorized
+    ? "Administrator access granted."
+    : "Please sign in with your administrator account.";
+
+  document.getElementById("adForm").style.display =
+    authorized ? "block" : "none";
+
+  if (authorized) loadAds();
+
+});
+
+document.getElementById("adForm").addEventListener("submit",
+async function(e) {
+
+  e.preventDefault();
+
+  if (!authorized) return alert("Unauthorized!");
+
+  const business = document.getElementById("business").value;
+  const description = document.getElementById("description").value;
+  const link = document.getElementById("link").value;
+  const whatsapp = document.getElementById("whatsapp").value;
+  const placement = document.getElementById("placement").value;
+  const file = document.getElementById("banner").files[0];
+  const price = Number(document.getElementById("price").value);
+  const start = document.getElementById("start").value;
+  const expiry = document.getElementById("expiry").value;
+
+  if (!file || !file.type.startsWith("image/"))
+    return alert("Select a valid image.");
+
+  if (file.size > 5 * 1024 * 1024)
+    return alert("Image must be smaller than 5MB.");
+
+  if (expiry < start)
+    return alert("Expiry must be after the start date.");
+
+  try {
+
+    document.getElementById("message").textContent =
+      "Uploading advertisement...";
+
+    const ref = storage.ref(
+      "ads/" + Date.now() + "_" +
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_")
+    );
+
+    await ref.put(file);
+
+    const imageURL = await ref.getDownloadURL();
+
+    await db.collection("advertisements").add({
+
+      business,
+      description,
+      link,
+      whatsapp,
+      placement,
+      imageURL,
+      price,
+      start,
+      expiry,
+      status: "active",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+    });
+
+    alert("Advertisement published successfully!");
+
+    this.reset();
+    loadAds();
+
+  } catch(error) {
+
+    alert(error.message);
+
+  }
+
+});
+
+async function loadAds() {
+
+  if (!authorized) return;
+
+  const list = document.getElementById("adsList");
+
+  list.innerHTML = "Loading...";
+
+  const snapshot = await db.collection("advertisements")
+    .orderBy("createdAt", "desc")
+    .get();
+
+  list.innerHTML = "";
+
+  snapshot.forEach(doc => {
+
+    const ad = doc.data();
+
+    const card = document.createElement("div");
+    card.className = "ad";
+
+    const title = document.createElement("h3");
+    title.textContent = ad.business;
+
+    const image = document.createElement("img");
+    image.src = ad.imageURL;
+    image.alt = ad.business;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Placement: " + ad.placement +
+      " | Status: " + ad.status +
+      " | Price: TZS " + ad.price;
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.textContent = "Delete Advertisement";
+
+    remove.onclick = async () => {
+
+      if (!confirm("Delete this advertisement?")) return;
+
+      await db.collection("advertisements").doc(doc.id).delete();
+
+      await storage.refFromURL(ad.imageURL).delete()
+        .catch(() => {});
+
+      loadAds();
+
+    };
+
+    card.append(title, image, details, remove);
+    list.appendChild(card);
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
