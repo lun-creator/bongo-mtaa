@@ -6,16 +6,16 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebas
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyBZ2eL9aapPOxaMB840GLzf7g5Kd2n1Qk",
+  authDomain: "bongo-vibes-blog.firebaseapp.com",
+  projectId: "bongo-vibes-blog",
+  storageBucket: "bongo-vibes-blog.firebasestorage.app",
+  messagingSenderId: "416480285453",
+  appId: "1:416480285453:web:46ea406cb35256aa4b1644"
 };
 
 // This is a public UID, not a password. Also enforce it in Firestore and Storage rules.
-export const ADMIN_UID = "PASTE_ADMIN_UID";
+export const ADMIN_UID = "rjvTKRDCOZdEW5ks2p4aDrtJVzn1";
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
