@@ -5,6 +5,7 @@ import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gsta
 const $=id=>document.getElementById(id);
 let currentUser=null, editingImagePath="";
 const say=(id,msg)=>$(id).textContent=msg;
+$("loginMessage").textContent = "Admin script loaded successfully.";
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();say("loginMessage","Inaingia...");try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value); }catch(err){say("loginMessage",err.message);}});
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 onAuthStateChanged(auth,async user=>{
