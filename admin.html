@@ -1,157 +1,195 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Dashboard | Bongo Vibes Blog</title><link rel="stylesheet" href="assets/style.css"></head>
-<body class="admin-body"><header class="simple-header wrap"><a class="brand" href="index.html"><span class="brand-icon">♫</span><span>Bongo<br><b>Vibes Blog</b><small>Admin workspace</small></span></a><a href="index.html" class="side-link">View website ↗</a></header>
-<main class="wrap admin-wrap">
-  <section id="loginPanel" class="admin-panel login-panel"><span class="eyebrow">SECURE EDITOR ACCESS</span><h1>Admin login</h1><p>Ingia kwa akaunti ya admin uliyoianzisha kwenye Firebase Authentication.</p>
-    <form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="btn">Login →</button><p id="loginMessage" class="form-message"></p></form>
-  </section>
-  <section id="dashboard" hidden>
-    <div class="admin-title"><div><span class="eyebrow">BONGO VIBES CMS</span><h1>Newsroom Dashboard</h1><p>Andika, hariri na chapisha habari zako.</p></div><button id="logoutBtn" class="btn btn-outline">Logout</button></div>
-    <div class="admin-columns">
-      <form id="postForm" class="admin-panel">
-        <h2 id="formHeading">➕ Ongeza habari mpya</h2><input type="hidden" id="postId">
-        <label>Kichwa cha habari *<input id="title" required maxlength="120" placeholder="Mfano: Habari kubwa ya leo"></label>
-        <label>Muhtasari *<textarea id="excerpt" required maxlength="240" rows="3" placeholder="Eleza habari kwa sentensi chache..."></textarea></label>
-        <div class="form-two"><label>Kundi<select id="category"><option>Music</option><option>Entertainment</option><option>Sports</option><option>Lifestyle</option><option>Technology</option><option>Business</option><option>Education</option><option>Health</option><option>Travel</option><option>World</option><option>News</option></select></label>
-        <label>Mwandishi<input id="author" value="Bongo Vibes Desk" required></label></div>
-        <label>Picha ya habari<input id="imageFile" type="file" accept="image/*"><small class="muted">Pakia picha yako. Tumia picha unayomiliki au yenye ruhusa ya matumizi.</small></label>
-        <label>Au weka image URL<input id="imageUrl" type="url" placeholder="https://..."></label>
-        <label>Maudhui ya habari *<textarea id="content" required rows="12" placeholder="Andika habari yako hapa. Unaweza kutumia mistari mipya."></textarea></label>
-        <label class="check-label"><input id="featured" type="checkbox"> Weka kwenye slideshow ya juu / featured</label>
-        <label class="check-label"><input id="published" type="checkbox" checked> Chapisha sasa (ondoa tiki kuhifadhi draft)</label>
-        <div class="form-actions"><button class="btn" type="submit" id="saveBtn">Publish article →</button><button class="btn btn-outline" type="button" id="resetBtn">Clear</button></div><p id="postMessage" class="form-message"></p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard | Bongo Vibes Blog</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body">
+  <header class="simple-header wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">♫</span>
+      <span>Bongo<br><b>Vibes Blog</b><small>Admin workspace</small></span>
+    </a>
+    <a href="index.html" class="side-link">View website ↗</a>
+  </header>
+
+  <main class="wrap admin-wrap">
+    <section id="loginPanel" class="admin-panel login-panel">
+      <span class="eyebrow">SECURE EDITOR ACCESS</span>
+      <h1>Admin login</h1>
+      <p>Ingia kwa akaunti ya admin uliyoianzisha kwenye Firebase Authentication.</p>
+      <form id="loginForm">
+        <label>Email
+          <input id="email" type="email" required autocomplete="username">
+        </label>
+        <label>Password
+          <input id="password" type="password" required autocomplete="current-password">
+        </label>
+        <button class="btn" type="submit">Login →</button>
+        <p id="loginMessage" class="form-message" aria-live="polite"></p>
       </form>
-      <section class="admin-panel"><div class="list-heading"><h2>📰 Makala zako</h2><button id="refreshBtn" class="text-button">Refresh ↻</button></div><div id="adminPosts"><p class="muted">Inapakia...</p></div></section>
-    </div>
-  </section>
+    </section>
 
+    <section id="dashboard" hidden>
+      <div class="admin-title">
+        <div>
+          <span class="eyebrow">BONGO VIBES CMS</span>
+          <h1>Newsroom Dashboard</h1>
+          <p>Andika, hariri na chapisha habari zako.</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+      </div>
 
-<!-- ADVERTISING MANAGER -->
-<section class="admin-panel" id="advertisingManager">
+      <div class="admin-columns">
+        <form id="postForm" class="admin-panel">
+          <h2 id="formHeading">➕ Ongeza habari mpya</h2>
+          <input type="hidden" id="postId">
 
-  <div class="list-heading">
-    <div>
-      <span class="eyebrow">BONGO VIBES BUSINESS</span>
-      <h2>📢 Advertising Manager</h2>
-      <p>Manage business advertisements and campaigns.</p>
-    </div>
-  </div>
+          <label>Kichwa cha habari *
+            <input id="title" required maxlength="120" placeholder="Mfano: Habari kubwa ya leo">
+          </label>
 
-  <!-- ADVERTISEMENT STATISTICS -->
-  <div class="ad-stats">
+          <label>Muhtasari *
+            <textarea id="excerpt" required maxlength="240" rows="3" placeholder="Eleza habari kwa sentensi chache..."></textarea>
+          </label>
 
-    <div class="ad-stat">
-      <span>Active campaigns</span>
-      <strong id="activeAds">0</strong>
-    </div>
+          <div class="form-two">
+            <label>Kundi
+              <select id="category">
+                <option>Music</option>
+                <option>Entertainment</option>
+                <option>Sports</option>
+                <option>Lifestyle</option>
+                <option>Technology</option>
+                <option>Business</option>
+                <option>Education</option>
+                <option>Health</option>
+                <option>Travel</option>
+                <option>World</option>
+                <option>News</option>
+              </select>
+            </label>
+            <label>Mwandishi
+              <input id="author" value="Bongo Vibes Desk" required>
+            </label>
+          </div>
 
-    <div class="ad-stat">
-      <span>Expired campaigns</span>
-      <strong id="expiredAds">0</strong>
-    </div>
+          <label>Picha ya habari
+            <input id="imageFile" type="file" accept="image/*">
+            <small class="muted">Pakia picha yako. Tumia picha unayomiliki au yenye ruhusa ya matumizi.</small>
+          </label>
 
-    <div class="ad-stat">
-      <span>Total campaigns</span>
-      <strong id="totalAds">0</strong>
-    </div>
+          <label>Au weka image URL
+            <input id="imageUrl" type="url" placeholder="https://...">
+          </label>
 
-  </div>
+          <label>Maudhui ya habari *
+            <textarea id="content" required rows="12" placeholder="Andika habari yako hapa. Unaweza kutumia mistari mipya."></textarea>
+          </label>
 
-  <!-- ADD ADVERTISEMENT -->
-  <form id="adForm" class="ad-form">
+          <label class="check-label">
+            <input id="featured" type="checkbox"> Weka kwenye slideshow ya juu / featured
+          </label>
 
-    <h3 id="adFormHeading">➕ Create advertisement</h3>
+          <label class="check-label">
+            <input id="published" type="checkbox" checked> Chapisha sasa (ondoa tiki kuhifadhi draft)
+          </label>
 
-    <input type="hidden" id="adId">
+          <div class="form-actions">
+            <button class="btn" type="submit" id="saveBtn">Publish article →</button>
+            <button class="btn btn-outline" type="button" id="resetBtn">Clear</button>
+          </div>
+          <p id="postMessage" class="form-message" aria-live="polite"></p>
+        </form>
 
-    <label>Business / Advertiser Name *
-      <input id="adBusiness" required
-        placeholder="Example: ABC Hotel">
-    </label>
+        <section class="admin-panel">
+          <div class="list-heading">
+            <h2>📰 Makala zako</h2>
+            <button id="refreshBtn" class="text-button" type="button">Refresh ↻</button>
+          </div>
+          <div id="adminPosts"><p class="muted">Inapakia...</p></div>
+        </section>
+      </div>
 
-    <label>Advertisement Title *
-      <input id="adTitle" required
-        placeholder="Discover our services">
-    </label>
+      <!-- ADVERTISING MANAGER: intentionally inside the authenticated dashboard -->
+      <section class="admin-panel" id="advertisingManager">
+        <div class="list-heading">
+          <div>
+            <span class="eyebrow">BONGO VIBES BUSINESS</span>
+            <h2>📢 Advertising Manager</h2>
+            <p>Manage business advertisements and campaigns.</p>
+          </div>
+        </div>
 
-    <label>Advertisement Description
-      <textarea id="adDescription" rows="2"
-        placeholder="Short promotional description"></textarea>
-    </label>
+        <div class="ad-stats">
+          <div class="ad-stat"><span>Active campaigns</span><strong id="activeAds">0</strong></div>
+          <div class="ad-stat"><span>Expired campaigns</span><strong id="expiredAds">0</strong></div>
+          <div class="ad-stat"><span>Total campaigns</span><strong id="totalAds">0</strong></div>
+        </div>
 
-    <label>Advertisement Banner *
-      <input id="adImage" type="file" accept="image/*">
-      <small class="muted">
-        Use an image you own or have permission to advertise.
-        Maximum size: 5MB.
-      </small>
-    </label>
+        <form id="adForm" class="ad-form">
+          <h3 id="adFormHeading">➕ Create advertisement</h3>
+          <input type="hidden" id="adId">
 
-    <label>Destination URL *
-      <input id="adLink" type="url" required
-        placeholder="https://example.com">
-    </label>
+          <label>Business / Advertiser Name *
+            <input id="adBusiness" required maxlength="100" placeholder="Example: ABC Hotel">
+          </label>
 
-    <label>Advertisement Position *
-      <select id="adPosition" required>
-        <option value="homepage">Homepage banner</option>
-        <option value="between-posts">Between articles</option>
-        <option value="sidebar">Sidebar</option>
-        <option value="article">Article page</option>
-        <option value="featured">Featured advertisement</option>
-      </select>
-    </label>
+          <label>Advertisement Title *
+            <input id="adTitle" required maxlength="120" placeholder="Discover our services">
+          </label>
 
-    <div class="form-two">
+          <label>Advertisement Description
+            <textarea id="adDescription" rows="3" maxlength="300" placeholder="Short promotional description"></textarea>
+          </label>
 
-      <label>Start Date *
-        <input type="date" id="adStart" required>
-      </label>
+          <label>Banner Image URL *
+            <input id="adImageUrl" type="url" required placeholder="https://example.com/banner.jpg">
+            <small class="muted">Paste a direct URL to your banner image. Firebase Storage upload is not enabled.</small>
+          </label>
 
-      <label>Expiry Date *
-        <input type="date" id="adEnd" required>
-      </label>
+          <label>Destination URL *
+            <input id="adLink" type="url" required placeholder="https://example.com">
+          </label>
 
-    </div>
+          <label>Advertisement Position *
+            <select id="adPosition" required>
+              <option value="homepage">Homepage banner</option>
+              <option value="between-posts">Between articles</option>
+              <option value="sidebar">Sidebar</option>
+              <option value="article">Article page</option>
+              <option value="featured">Featured advertisement</option>
+            </select>
+          </label>
 
-    <label class="check-label">
-      <input type="checkbox" id="adActive" checked>
-      Activate advertisement
-    </label>
+          <div class="form-two">
+            <label>Start Date *<input type="date" id="adStart" required></label>
+            <label>Expiry Date *<input type="date" id="adEnd" required></label>
+          </div>
 
-    <div class="form-actions">
+          <label class="check-label">
+            <input type="checkbox" id="adActive" checked> Activate advertisement
+          </label>
 
-      <button class="btn" id="adSaveBtn" type="submit">
-        Publish advertisement →
-      </button>
+          <div class="form-actions">
+            <button class="btn" id="adSaveBtn" type="submit">Publish advertisement →</button>
+            <button class="btn btn-outline" id="adResetBtn" type="button">Clear</button>
+          </div>
+          <p id="adMessage" class="form-message" aria-live="polite"></p>
+        </form>
 
-      <button class="btn btn-outline" id="adResetBtn" type="button">
-        Clear
-      </button>
+        <div class="list-heading">
+          <h3>📋 Advertisements</h3>
+          <button class="text-button" id="refreshAds" type="button">Refresh ↻</button>
+        </div>
+        <div id="advertisementList"><p class="muted">Loading advertisements...</p></div>
+      </section>
+    </section>
+  </main>
 
-    </div>
-
-    <p id="adMessage" class="form-message"></p>
-
-  </form>
-
-  <!-- ADVERTISEMENT LIST -->
-  <div class="list-heading">
-    <h3>📋 Advertisements</h3>
-    <button class="text-button" id="refreshAds">
-      Refresh ↻
-    </button>
-  </div>
-
-  <div id="advertisementList">
-    <p class="muted">Loading advertisements...</p>
-  </div>
-
-</section>
-</main>
-
-<script type="module" src="js/admin.js"></script>
-<script type="module" src="js/ads-admin.js"></script>
-
-</body></html>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/ads-admin.js"></script>
+</body>
+</html>
