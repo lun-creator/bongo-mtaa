@@ -294,18 +294,17 @@
 <p>DEVELOPED BY: Lungu Codes</p>
     © <span id="year"></span> Bongo Vibes Blog. All rights reserved.
     <span>Made with ♥ in Tanzania</span>
-  </div></footer><script type="module" src="js/main.js"></script>
+  </div></footer>
 
 
 
+<script type="module" src="js/main.js"></script>
 
-<script src="ads.js"></script>
+<script type="module">
+  import { displayAds } from "./ads.js";
 
-<script>
-displayAds("top");
-displayAds("homepage");
-displayAds("sidebar");
-displayAds("article");
+  displayAds("homepage");
+  displayAds("sidebar");
 </script>
 </body>
   </html>
