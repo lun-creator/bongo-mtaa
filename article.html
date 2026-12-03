@@ -10,4 +10,13 @@
 document.getElementById("articleContent").innerHTML =
   "<h2>JavaScript is working!</h2>";
 </script>
-<script type="module" src="js/article.js"></script></body></html>
+
+<script type="module">
+  import { db } from "./js/firebase.js";
+
+  document.getElementById("articleContent").innerHTML =
+    "<h2>Firebase module loaded successfully!</h2>";
+</script>
+
+
+</body></html>
