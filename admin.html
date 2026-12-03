@@ -25,5 +25,129 @@
       <section class="admin-panel"><div class="list-heading"><h2>📰 Makala zako</h2><button id="refreshBtn" class="text-button">Refresh ↻</button></div><div id="adminPosts"><p class="muted">Inapakia...</p></div></section>
     </div>
   </section>
+
+
+<!-- ADVERTISING MANAGER -->
+<section class="admin-panel" id="advertisingManager">
+
+  <div class="list-heading">
+    <div>
+      <span class="eyebrow">BONGO VIBES BUSINESS</span>
+      <h2>📢 Advertising Manager</h2>
+      <p>Manage business advertisements and campaigns.</p>
+    </div>
+  </div>
+
+  <!-- ADVERTISEMENT STATISTICS -->
+  <div class="ad-stats">
+
+    <div class="ad-stat">
+      <span>Active campaigns</span>
+      <strong id="activeAds">0</strong>
+    </div>
+
+    <div class="ad-stat">
+      <span>Expired campaigns</span>
+      <strong id="expiredAds">0</strong>
+    </div>
+
+    <div class="ad-stat">
+      <span>Total campaigns</span>
+      <strong id="totalAds">0</strong>
+    </div>
+
+  </div>
+
+  <!-- ADD ADVERTISEMENT -->
+  <form id="adForm" class="ad-form">
+
+    <h3 id="adFormHeading">➕ Create advertisement</h3>
+
+    <input type="hidden" id="adId">
+
+    <label>Business / Advertiser Name *
+      <input id="adBusiness" required
+        placeholder="Example: ABC Hotel">
+    </label>
+
+    <label>Advertisement Title *
+      <input id="adTitle" required
+        placeholder="Discover our services">
+    </label>
+
+    <label>Advertisement Description
+      <textarea id="adDescription" rows="2"
+        placeholder="Short promotional description"></textarea>
+    </label>
+
+    <label>Advertisement Banner *
+      <input id="adImage" type="file" accept="image/*">
+      <small class="muted">
+        Use an image you own or have permission to advertise.
+        Maximum size: 5MB.
+      </small>
+    </label>
+
+    <label>Destination URL *
+      <input id="adLink" type="url" required
+        placeholder="https://example.com">
+    </label>
+
+    <label>Advertisement Position *
+      <select id="adPosition" required>
+        <option value="homepage">Homepage banner</option>
+        <option value="between-posts">Between articles</option>
+        <option value="sidebar">Sidebar</option>
+        <option value="article">Article page</option>
+        <option value="featured">Featured advertisement</option>
+      </select>
+    </label>
+
+    <div class="form-two">
+
+      <label>Start Date *
+        <input type="date" id="adStart" required>
+      </label>
+
+      <label>Expiry Date *
+        <input type="date" id="adEnd" required>
+      </label>
+
+    </div>
+
+    <label class="check-label">
+      <input type="checkbox" id="adActive" checked>
+      Activate advertisement
+    </label>
+
+    <div class="form-actions">
+
+      <button class="btn" id="adSaveBtn" type="submit">
+        Publish advertisement →
+      </button>
+
+      <button class="btn btn-outline" id="adResetBtn" type="button">
+        Clear
+      </button>
+
+    </div>
+
+    <p id="adMessage" class="form-message"></p>
+
+  </form>
+
+  <!-- ADVERTISEMENT LIST -->
+  <div class="list-heading">
+    <h3>📋 Advertisements</h3>
+    <button class="text-button" id="refreshAds">
+      Refresh ↻
+    </button>
+  </div>
+
+  <div id="advertisementList">
+    <p class="muted">Loading advertisements...</p>
+  </div>
+
+</section>
 </main>
 <script type="module" src="js/admin.js"></script></body></html>
