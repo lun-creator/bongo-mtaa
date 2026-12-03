@@ -1,94 +1,86 @@
 import { db } from "./firebase.js";
+
 import {
-doc,
-getDoc
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
+const box = document.getElementById("articleContent");
 
 const esc = value =>
-String(value ?? "").replace(/[&<>"']/g, char => ({
-"&": "&",
-"<": "<",
-">": ">",
-'"': """,
-"'": "'"
-}[char]));
+  String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 
 async function loadArticle() {
-const articleContent = $("articleContent");
-const id = new URLSearchParams(location.search).get("id");
+  try {
+    const id = new URLSearchParams(location.search).get("id");
 
-if (!id) {
-articleContent.textContent = "Makala haijapatikana. Hakuna ID ya makala kwenye link.";
-return;
-}
+    if (!id) {
+      box.textContent = "Makala haijapatikana.";
+      return;
+    }
 
-try {
-const articleRef = doc(db, "posts", id);
-const snap = await getDoc(articleRef);
+    const snap = await getDoc(doc(db, "posts", id));
 
-if (!snap.exists()) {
-  articleContent.textContent = "Makala haijapatikana kwenye database.";
-  return;
-}
+    if (!snap.exists() || snap.data().published !== true) {
+      box.textContent = "Makala haijapatikana au haijachapishwa.";
+      return;
+    }
 
-const p = snap.data();
+    const p = snap.data();
 
-if (p.published !== true) {
-  articleContent.textContent = "Makala hii bado haijachapishwa.";
-  return;
-}
+    document.title = `${p.title} | Bongo Vibes Blog`;
 
-document.title = `${p.title || "Makala"} | Bongo Vibes Blog`;
+    const date = p.createdAt?.toDate
+      ? p.createdAt.toDate().toLocaleDateString("sw-TZ")
+      : "";
 
-const date = p.createdAt?.toDate
-  ? p.createdAt.toDate().toLocaleDateString("sw-TZ", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    })
-  : "";
+    box.innerHTML = `
+      <span class="tag">${esc(p.category)}</span>
 
-articleContent.innerHTML = `
-  <span class="tag">${esc(p.category)}</span>
-  <h1>${esc(p.title)}</h1>
-  <p class="meta">Na ${esc(p.author || "Bongo Vibes Desk")} · ${date}</p>
+      <h1>${esc(p.title)}</h1>
 
-  ${p.imageUrl ? `
-    <img class="article-cover"
-         src="${esc(p.imageUrl)}"
-         alt="${esc(p.title)}">
-  ` : ""}
+      <p class="meta">
+        Na ${esc(p.author || "Bongo Vibes Desk")} · ${date}
+      </p>
 
-  <div class="ad-slot article-ad">
-    <span class="ad-label">ADVERTISEMENT</span>
-    <h3>Support our advertising partners</h3>
-    <p>Promote your brand to Bongo Vibes readers.</p>
-    <a href="mailto:your-email@example.com">Advertise with us</a>
-  </div>
+      ${p.imageUrl ? `
+        <img class="article-cover"
+        src="${esc(p.imageUrl)}"
+        alt="${esc(p.title)}">
+      ` : ""}
 
-  <div class="body-copy">${esc(p.content).replace(/\n/g, "<br>")}</div>
+      <div class="ad-slot article-ad">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <h3>Tangaza biashara yako nasi</h3>
+        <p>Fikia wasomaji wa Bongo Vibes Blog.</p>
+      </div>
 
-  <div class="ad-slot article-ad">
-    <span class="ad-label">SPONSORED</span>
-    <h3>Discover more products and services</h3>
-    <p>Business promotion on Bongo Vibes Blog.</p>
-    <a href="mailto:your-email@example.com">Contact us</a>
-  </div>
+      <div class="body-copy">${esc(p.content).replace(/\n/g, "<br>")}</div>
 
-  <p><a class="side-link" href="index.html">← Rudi kwenye habari</a></p>
-`;
+      <p>
+        <a class="side-link" href="index.html">
+          ← Rudi kwenye habari
+        </a>
+      </p>
+    `;
 
-} catch (error) {
-console.error("Article loading error:", error);
+  } catch (error) {
+    console.error("Article error:", error);
 
-articleContent.textContent =
-  `Imeshindikana kupakia makala: ${error.code || error.message || "Tatizo la Firebase."}`;
-
-}
+    box.innerHTML = `
+      <h2>Imeshindikana kupakia makala.</h2>
+      <p>${esc(error.message)}</p>
+    `;
+  }
 }
 
 loadArticle();
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
