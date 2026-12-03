@@ -11,12 +11,28 @@ document.getElementById("articleContent").innerHTML =
   "<h2>JavaScript is working!</h2>";
 </script>
 
+
 <script type="module">
-  import { db } from "./js/firebase.js";
+const box = document.getElementById("articleContent");
 
-  document.getElementById("articleContent").innerHTML =
-    "<h2>Firebase module loaded successfully!</h2>";
+try {
+  const { db } = await import("./js/firebase.js");
+
+  const { doc, getDoc } = await import(
+    "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"
+  );
+
+  const id = new URLSearchParams(location.search).get("id");
+
+  const snap = await getDoc(doc(db, "posts", id));
+
+  box.innerHTML = snap.exists()
+    ? "<h2>SUCCESS! Firestore article found.</h2><p>Document ID: " + id + "</p>"
+    : "<h2>Article document not found.</h2><p>ID: " + id + "</p>";
+
+} catch (error) {
+  box.innerHTML = "<h2>Firestore error</h2><pre>" + error.message + "</pre>";
+}
 </script>
-
 
 </body></html>
