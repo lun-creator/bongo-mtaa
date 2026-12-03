@@ -1,22 +1,67 @@
 import { db } from "./firebase.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const id=new URLSearchParams(location.search).get("id");
-if(!id){$("articleContent").textContent="Makala haijapatikana."; }
-else try{
- const snap=await getDoc(doc(db,"posts",id));
- if(!snap.exists()||!snap.data().published){$("articleContent").textContent="Makala haijapatikana au haijachapishwa."; }
- else{
-  const p=snap.data();document.title=`${p.title} | Bongo Vibes Blog`;
-  const date=p.createdAt?.toDate?p.createdAt.toDate().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";
-  
-$("articleContent").innerHTML=`
+import {
+doc,
+getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+const esc = value =>
+String(value ?? "").replace(/[&<>"']/g, char => ({
+"&": "&",
+"<": "<",
+">": ">",
+'"': """,
+"'": "'"
+}[char]));
+
+async function loadArticle() {
+const articleContent = $("articleContent");
+const id = new URLSearchParams(location.search).get("id");
+
+if (!id) {
+articleContent.textContent = "Makala haijapatikana. Hakuna ID ya makala kwenye link.";
+return;
+}
+
+try {
+const articleRef = doc(db, "posts", id);
+const snap = await getDoc(articleRef);
+
+if (!snap.exists()) {
+  articleContent.textContent = "Makala haijapatikana kwenye database.";
+  return;
+}
+
+const p = snap.data();
+
+if (p.published !== true) {
+  articleContent.textContent = "Makala hii bado haijachapishwa.";
+  return;
+}
+
+document.title = `${p.title || "Makala"} | Bongo Vibes Blog`;
+
+const date = p.createdAt?.toDate
+  ? p.createdAt.toDate().toLocaleDateString("sw-TZ", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    })
+  : "";
+
+articleContent.innerHTML = `
   <span class="tag">${esc(p.category)}</span>
   <h1>${esc(p.title)}</h1>
-  <p class="meta">Na ${esc(p.author||"Bongo Vibes Desk")} · ${date}</p>
+  <p class="meta">Na ${esc(p.author || "Bongo Vibes Desk")} · ${date}</p>
 
-  ${p.imageUrl ? `<img class="article-cover" src="${esc(p.imageUrl)}" alt="${esc(p.title)}">` : ""}
+  ${p.imageUrl ? `
+    <img class="article-cover"
+         src="${esc(p.imageUrl)}"
+         alt="${esc(p.title)}">
+  ` : ""}
 
   <div class="ad-slot article-ad">
     <span class="ad-label">ADVERTISEMENT</span>
@@ -25,7 +70,7 @@ $("articleContent").innerHTML=`
     <a href="mailto:your-email@example.com">Advertise with us</a>
   </div>
 
-  <p class="body-copy">${esc(p.content)}</p>
+  <div class="body-copy">${esc(p.content).replace(/\n/g, "<br>")}</div>
 
   <div class="ad-slot article-ad">
     <span class="ad-label">SPONSORED</span>
@@ -36,4 +81,14 @@ $("articleContent").innerHTML=`
 
   <p><a class="side-link" href="index.html">← Rudi kwenye habari</a></p>
 `;
-}catch(e){console.error(e);$("articleContent").textContent="Imeshindikana kupakia makala. Hakikisha Firebase config imewekwa.";}
+
+} catch (error) {
+console.error("Article loading error:", error);
+
+articleContent.textContent =
+  `Imeshindikana kupakia makala: ${error.code || error.message || "Tatizo la Firebase."}`;
+
+}
+}
+
+loadArticle();
